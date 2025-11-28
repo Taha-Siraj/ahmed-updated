@@ -1,0 +1,110 @@
+{
+  "app": {
+    "name": "Ababa Admin",
+    "title": "Admin Dashboard"
+  },
+  "auth": {
+    "login": "Login",
+    "logout": "Logout",
+    "phone": "Phone Number",
+    "otp": "OTP Code",
+    "sendOtp": "Send OTP",
+    "verifyOtp": "Verify OTP",
+    "invalidCredentials": "Invalid credentials",
+    "loginSuccess": "Login successful"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "users": "Users",
+    "boxes": "Boxes",
+    "orders": "Orders",
+    "wallet": "Wallet",
+    "notifications": "Notifications",
+    "audit": "Audit Logs",
+    "settings": "Settings"
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "view": "View",
+    "search": "Search",
+    "filter": "Filter",
+    "export": "Export",
+    "import": "Import",
+    "loading": "Loading...",
+    "noData": "No data available",
+    "error": "Error",
+    "success": "Success",
+    "confirm": "Confirm",
+    "close": "Close"
+  },
+  "dashboard": {
+    "title": "Dashboard Overview",
+    "totalUsers": "Total Users",
+    "activeBoxes": "Active Boxes",
+    "pendingRequests": "Pending Requests",
+    "walletBalance": "Wallet Balance",
+    "recentActivity": "Recent Activity"
+  },
+  "users": {
+    "title": "Users",
+    "list": "Users List",
+    "details": "User Details",
+    "name": "Name",
+    "phone": "Phone",
+    "accountNumber": "Account Number",
+    "role": "Role",
+    "balance": "Balance",
+    "status": "Status",
+    "actions": "Actions"
+  },
+  "boxes": {
+    "title": "Boxes",
+    "list": "Boxes List",
+    "details": "Box Details",
+    "trackingNumber": "Tracking Number",
+    "status": "Status",
+    "customer": "Customer",
+    "requests": "Requests"
+  },
+  "orders": {
+    "title": "Orders",
+    "list": "Orders List",
+    "details": "Order Details",
+    "status": "Status",
+    "quotedPrice": "Quoted Price",
+    "quote": "Quote",
+    "confirm": "Confirm",
+    "reject": "Reject"
+  },
+  "wallet": {
+    "title": "Wallet",
+    "overview": "Wallet Overview",
+    "transactions": "Transactions",
+    "balance": "Balance",
+    "topUp": "Top Up",
+    "refund": "Refund"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "markAsRead": "Mark as Read",
+    "sendNotification": "Send Notification"
+  },
+  "audit": {
+    "title": "Audit Logs",
+    "action": "Action",
+    "user": "User",
+    "date": "Date",
+    "details": "Details"
+  },
+  "settings": {
+    "title": "Settings",
+    "general": "General",
+    "security": "Security",
+    "serviceCost": "Service Cost",
+    "apiKeys": "API Keys"
+  }
+}
+

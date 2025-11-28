@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+  backend:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - NODE_ENV=development
+      - PORT=5000
+      - MONGO_URI=mongodb://mongo:27017/ababa?retryWrites=true&w=majority
+      - JWT_SECRET=dev_jwt_secret_change_in_production_min_32_chars
+      - JWT_EXPIRE=7d
+      - JWT_REFRESH_EXPIRE=30d
+      - BASE_URL=http://localhost:5000
+      - UPLOADS_DIR=uploads
+      - S3_ENABLED=false
+      - TWILIO_ENABLED=false
+      - MOCK_MODE=true
+      - SERVICE_COST=1.00
+      - CORS_ORIGIN=http://localhost:3000,http://localhost:5173
+      - LOG_LEVEL=info
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - uploads_data:/app/uploads
+      - logs_data:/app/logs
+    depends_on:
+      - mongo
+    command: npm start
+    restart: unless-stopped
+
+  mongo:
+    image: mongo:7.0
+    ports:
+      - "27017:27017"
+    environment:
+      - MONGO_INITDB_DATABASE=ababa
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  mongo_data:
+  uploads_data:
+  logs_data:

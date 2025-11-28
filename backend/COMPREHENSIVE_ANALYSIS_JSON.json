@@ -1,0 +1,561 @@
+{
+  "project_name": "Ababa Backend",
+  "framework": "Express.js",
+  "framework_version": "4.21.2",
+  "runtime_version": "v25.0.0",
+  "db_engine": "MySQL 8.0 (Sequelize) + MongoDB (Mongoose - NOT CONNECTED)",
+  "migrations_count": 0,
+  "migration_system": "Sequelize sync({ alter: true })",
+  "endpoints_list": [
+    {
+      "method": "POST",
+      "path": "/api/auth/send-otp",
+      "controller": "authController.sendOTP",
+      "auth_required": false,
+      "file": "backend/routes/auth.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/verify-otp",
+      "controller": "authController.verifyOTP",
+      "auth_required": false,
+      "file": "backend/routes/auth.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/register",
+      "controller": "authController.register",
+      "auth_required": false,
+      "file": "backend/routes/auth.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/firebase-verify",
+      "controller": "authController.firebaseVerify",
+      "auth_required": false,
+      "file": "backend/routes/auth.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "controller": "authController.getMe",
+      "auth_required": true,
+      "file": "backend/routes/auth.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/user/me",
+      "controller": "authController.getMe",
+      "auth_required": true,
+      "file": "backend/routes/user.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/packages",
+      "controller": "packageController.getPackages",
+      "auth_required": true,
+      "file": "backend/routes/packages.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/packages/:id",
+      "controller": "packageController.getPackage",
+      "auth_required": true,
+      "file": "backend/routes/packages.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/packages/:id/request",
+      "controller": "packageController.createPackageRequest",
+      "auth_required": true,
+      "file": "backend/routes/packages.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/wallet",
+      "controller": "walletController.getWallet",
+      "auth_required": true,
+      "file": "backend/routes/wallet.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/wallet/transactions",
+      "controller": "walletController.getTransactions",
+      "auth_required": true,
+      "file": "backend/routes/wallet.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/wallet/topup",
+      "controller": "walletController.topUp",
+      "auth_required": true,
+      "file": "backend/routes/wallet.js",
+      "note": "PLACEHOLDER - Not implemented"
+    },
+    {
+      "method": "POST",
+      "path": "/api/orders",
+      "controller": "orderController.createOrder",
+      "auth_required": true,
+      "file": "backend/routes/orders.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/orders",
+      "controller": "orderController.getOrders",
+      "auth_required": true,
+      "file": "backend/routes/orders.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/orders/:id",
+      "controller": "orderController.getOrder",
+      "auth_required": true,
+      "file": "backend/routes/orders.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/orders/:id/quote",
+      "controller": "orderController.quoteOrder",
+      "auth_required": true,
+      "role_required": "admin",
+      "file": "backend/routes/orders.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/orders/:id/confirm",
+      "controller": "orderController.confirmOrder",
+      "auth_required": true,
+      "file": "backend/routes/orders.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/orders/:id/reject",
+      "controller": "orderController.rejectOrder",
+      "auth_required": true,
+      "file": "backend/routes/orders.js"
+    }
+  ],
+  "missing_endpoints": [
+    {
+      "method": "GET",
+      "path": "/api/boxes",
+      "file": "backend/routes/boxes.js",
+      "registered": false,
+      "priority": "P0",
+      "estimated_hours": 2
+    },
+    {
+      "method": "POST",
+      "path": "/api/boxes",
+      "file": "backend/routes/boxes.js",
+      "registered": false,
+      "priority": "P0",
+      "estimated_hours": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/boxes/my-boxes",
+      "file": "backend/routes/boxes.js",
+      "registered": false,
+      "priority": "P0",
+      "estimated_hours": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/boxes/:id",
+      "file": "backend/routes/boxes.js",
+      "registered": false,
+      "priority": "P0",
+      "estimated_hours": 1
+    },
+    {
+      "method": "PUT",
+      "path": "/api/boxes/:id",
+      "file": "backend/routes/boxes.js",
+      "registered": false,
+      "priority": "P0",
+      "estimated_hours": 2
+    },
+    {
+      "method": "POST",
+      "path": "/api/boxes/:id/request-picture",
+      "file": "backend/routes/boxes.js",
+      "registered": false,
+      "priority": "P0",
+      "estimated_hours": 2
+    },
+    {
+      "method": "POST",
+      "path": "/api/boxes/:id/request-count",
+      "file": "backend/routes/boxes.js",
+      "registered": false,
+      "priority": "P0",
+      "estimated_hours": 2
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/boxes/:id",
+      "file": "backend/routes/boxes.js",
+      "registered": false,
+      "priority": "P0",
+      "estimated_hours": 1
+    },
+    {
+      "method": "POST",
+      "path": "/api/upload/image",
+      "file": "backend/routes/upload.js",
+      "registered": false,
+      "priority": "P0",
+      "estimated_hours": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/users",
+      "file": "backend/routes/admin.js",
+      "registered": false,
+      "priority": "P0",
+      "estimated_hours": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/boxes",
+      "file": "backend/routes/admin.js",
+      "registered": false,
+      "priority": "P0",
+      "estimated_hours": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/orders",
+      "file": "backend/routes/admin.js",
+      "registered": false,
+      "priority": "P0",
+      "estimated_hours": 1
+    },
+    {
+      "method": "PUT",
+      "path": "/api/admin/user/:id/balance",
+      "file": "backend/routes/admin.js",
+      "registered": false,
+      "priority": "P0",
+      "estimated_hours": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/me",
+      "file": "backend/routes/users.js",
+      "registered": false,
+      "priority": "P1",
+      "estimated_hours": 1
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/:id",
+      "file": "backend/routes/users.js",
+      "registered": false,
+      "priority": "P1",
+      "estimated_hours": 1
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/users/update-balance",
+      "file": "backend/routes/users.js",
+      "registered": false,
+      "priority": "P1",
+      "estimated_hours": 2
+    }
+  ],
+  "file_upload": {
+    "enabled": true,
+    "storage": "local",
+    "upload_endpoint": "/api/upload/image",
+    "max_size_mb": 5,
+    "allowed_types": ["image/*"],
+    "registered": false,
+    "file": "backend/routes/upload.js"
+  },
+  "auth_type": "jwt",
+  "auth_library": "jsonwebtoken",
+  "auth_flow": "otp_based",
+  "token_expiry": "7d",
+  "otp_expiry_minutes": 10,
+  "otp_rate_limit": {
+    "window_minutes": 15,
+    "max_requests": 5
+  },
+  "roles": ["customer", "admin", "warehouse"],
+  "rbac_implementation": "partial",
+  "rbac_issues": [
+    "Missing middleware functions: protect, customer, warehouse, adminOrWarehouse",
+    "Routes reference non-existent middleware",
+    "Role checks inconsistent across controllers"
+  ],
+  "tests": {
+    "total": 0,
+    "runnable": false,
+    "framework": "Jest 29.7.0",
+    "coverage": false,
+    "unit_tests": 0,
+    "integration_tests": 0,
+    "api_tests": 0
+  },
+  "ci_present": false,
+  "docker_present": true,
+  "dockerfile_path": "backend/Dockerfile",
+  "docker_compose_path": "backend/docker-compose.yml",
+  "percent_ready": 45,
+  "critical_fixes": [
+    {
+      "priority": "P0",
+      "issue": "ORM Inconsistency - Mixed Sequelize and Mongoose",
+      "description": "Codebase uses both Sequelize (MySQL) and Mongoose (MongoDB). Mongoose models exist but MongoDB is not connected. Controllers use wrong ORM methods.",
+      "estimated_hours": 8,
+      "files_affected": [
+        "backend/models/Box.js",
+        "backend/models/Orderyy.js",
+        "backend/models/OrderRequest.js",
+        "backend/controllers/boxController.js",
+        "backend/controllers/userController.js",
+        "backend/controllers/adminController.js"
+      ]
+    },
+    {
+      "priority": "P0",
+      "issue": "Missing Route Registration",
+      "description": "11 route files exist but only 5 are registered in server.js. Critical endpoints (boxes, upload, admin) are inaccessible.",
+      "estimated_hours": 2,
+      "files_affected": [
+        "backend/server.js"
+      ]
+    },
+    {
+      "priority": "P0",
+      "issue": "Controller ORM Method Mismatches",
+      "description": "Controllers use Mongoose methods (findById, find) on Sequelize models. Should use findByPk, findAll, etc.",
+      "estimated_hours": 4,
+      "files_affected": [
+        "backend/controllers/userController.js",
+        "backend/controllers/adminController.js",
+        "backend/controllers/balanceController.js"
+      ]
+    },
+    {
+      "priority": "P0",
+      "issue": "Wallet Top-Up Not Implemented",
+      "description": "POST /api/wallet/topup returns placeholder message. Payment gateway integration needed.",
+      "estimated_hours": 6,
+      "files_affected": [
+        "backend/controllers/walletController.js"
+      ]
+    },
+    {
+      "priority": "P0",
+      "issue": "Missing Authentication Middleware Functions",
+      "description": "Routes reference protect, customer, warehouse, admin, adminOrWarehouse but only auth and adminAuth exist in middleware.",
+      "estimated_hours": 2,
+      "files_affected": [
+        "backend/middleware/auth.js",
+        "backend/routes/boxes.js",
+        "backend/routes/users.js"
+      ]
+    }
+  ],
+  "recommended_next_steps": [
+    {
+      "step": 1,
+      "action": "Fix ORM Consistency",
+      "description": "Choose Sequelize (recommended) and convert all Mongoose models to Sequelize. Remove MongoDB connection code.",
+      "priority": "P0",
+      "estimated_hours": 8
+    },
+    {
+      "step": 2,
+      "action": "Register Missing Routes",
+      "description": "Add /api/boxes, /api/upload, /api/admin to server.js. Test all routes are accessible.",
+      "priority": "P0",
+      "estimated_hours": 2
+    },
+    {
+      "step": 3,
+      "action": "Fix Controller ORM Methods",
+      "description": "Replace findById with findByPk, find with findAll, etc. in all Sequelize controllers.",
+      "priority": "P0",
+      "estimated_hours": 4
+    },
+    {
+      "step": 4,
+      "action": "Implement Missing Auth Middleware",
+      "description": "Add protect, customer, warehouse, admin, adminOrWarehouse functions to auth.js or update routes to use existing middleware.",
+      "priority": "P0",
+      "estimated_hours": 2
+    },
+    {
+      "step": 5,
+      "action": "Implement Wallet Top-Up",
+      "description": "Integrate payment gateway (Stripe/Tap), implement top-up endpoint, add webhook handling.",
+      "priority": "P0",
+      "estimated_hours": 6
+    },
+    {
+      "step": 6,
+      "action": "Add Input Validation",
+      "description": "Ensure all endpoints have proper Joi validation schemas.",
+      "priority": "P1",
+      "estimated_hours": 4
+    },
+    {
+      "step": 7,
+      "action": "Implement Tests",
+      "description": "Add unit tests, integration tests, and API tests using Jest.",
+      "priority": "P1",
+      "estimated_hours": 16
+    },
+    {
+      "step": 8,
+      "action": "Security Hardening",
+      "description": "Restrict CORS, add rate limiting, implement request size limits, enforce HTTPS.",
+      "priority": "P1",
+      "estimated_hours": 4
+    },
+    {
+      "step": 9,
+      "action": "Add Background Jobs",
+      "description": "Set up queue system (Redis/database queue) for async tasks like email sending, image processing.",
+      "priority": "P2",
+      "estimated_hours": 8
+    },
+    {
+      "step": 10,
+      "action": "Add Monitoring & Logging",
+      "description": "Integrate Sentry, add structured logging, set up health check endpoints.",
+      "priority": "P2",
+      "estimated_hours": 6
+    }
+  ],
+  "database_schema": {
+    "tables": [
+      {
+        "name": "users",
+        "model_file": "backend/models/User.js",
+        "orm": "Sequelize",
+        "key_fields": ["id", "phone", "account_number"],
+        "mobile_app_fields": ["phone", "account_number", "wallet_balance", "role"]
+      },
+      {
+        "name": "packages",
+        "model_file": "backend/models/Package.js",
+        "orm": "Sequelize",
+        "key_fields": ["id", "user_id", "tracking_number"],
+        "mobile_app_fields": ["tracking_number", "external_image_url", "inside_image_url", "status", "picture_request", "count_request", "total_items_count"]
+      },
+      {
+        "name": "orders",
+        "model_file": "backend/models/Order.js",
+        "orm": "Sequelize",
+        "key_fields": ["id", "user_id"],
+        "mobile_app_fields": ["product_name", "product_link", "quantity", "images", "status", "admin_price"]
+      },
+      {
+        "name": "transactions",
+        "model_file": "backend/models/Transaction.js",
+        "orm": "Sequelize",
+        "key_fields": ["id", "user_id"],
+        "mobile_app_fields": ["type", "amount", "reference", "created_at"]
+      },
+      {
+        "name": "package_requests",
+        "model_file": "backend/models/PackageRequest.js",
+        "orm": "Sequelize",
+        "key_fields": ["id", "package_id", "user_id"]
+      }
+    ],
+    "mongodb_collections": [
+      {
+        "name": "Box",
+        "model_file": "backend/models/Box.js",
+        "orm": "Mongoose",
+        "status": "NOT_CONNECTED",
+        "note": "MongoDB not connected in server.js"
+      },
+      {
+        "name": "Orderyy",
+        "model_file": "backend/models/Orderyy.js",
+        "orm": "Mongoose",
+        "status": "NOT_CONNECTED"
+      },
+      {
+        "name": "OrderRequest",
+        "model_file": "backend/models/OrderRequest.js",
+        "orm": "Mongoose",
+        "status": "NOT_CONNECTED"
+      }
+    ]
+  },
+  "security_issues": [
+    {
+      "severity": "high",
+      "issue": "Open CORS",
+      "description": "app.use(cors()) allows all origins. Should be restricted in production.",
+      "file": "backend/server.js:17"
+    },
+    {
+      "severity": "medium",
+      "issue": "No Rate Limiting on Authenticated Endpoints",
+      "description": "Only OTP endpoint has rate limiting. Other endpoints vulnerable to brute force.",
+      "file": "backend/routes/auth.js:9"
+    },
+    {
+      "severity": "medium",
+      "issue": "Weak JWT Secret in Example",
+      "description": "env.example contains weak default secret. Should use strong random secret in production.",
+      "file": "backend/env.example:3"
+    },
+    {
+      "severity": "low",
+      "issue": "No HTTPS Enforcement",
+      "description": "No code-level HTTPS enforcement. Should redirect HTTP to HTTPS in production.",
+      "file": "N/A"
+    }
+  ],
+  "documentation": {
+    "readme": true,
+    "readme_path": "backend/README.md",
+    "api_docs": true,
+    "api_docs_path": "backend/API_REFERENCE.md",
+    "postman_collection": true,
+    "postman_collection_path": "backend/postman_collection.json",
+    "openapi_swagger": false,
+    "env_example": true,
+    "env_example_path": "backend/env.example",
+    "env_example_issues": ["References MongoDB but code uses MySQL"]
+  },
+  "deployment": {
+    "docker": true,
+    "dockerfile": "backend/Dockerfile",
+    "docker_compose": "backend/docker-compose.yml",
+    "kubernetes": false,
+    "cloud_configs": false,
+    "migration_strategy": "sync({ alter: true })",
+    "migration_issues": ["Uses alter: true which can be destructive in production", "No versioned migration files"]
+  },
+  "monitoring_logging": {
+    "sentry": false,
+    "papertrail": false,
+    "prometheus": false,
+    "logging": "console.log only"
+  },
+  "background_jobs": {
+    "queue_system": false,
+    "worker_commands": false,
+    "scheduled_tasks": false
+  },
+  "notifications": {
+    "push_notifications": false,
+    "fcm_configured": false,
+    "websocket": false,
+    "email": false,
+    "smtp_configured": false
+  }
+}
+
